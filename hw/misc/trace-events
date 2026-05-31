@@ -368,3 +368,9 @@ aspeed_sli_read(uint64_t offset, unsigned int size, uint32_t data) "To 0x%" PRIx
 aspeed_sliio_write(uint64_t offset, unsigned int size, uint32_t data) "To 0x%" PRIx64 " of size %u: 0x%" PRIx32
 aspeed_sliio_read(uint64_t offset, unsigned int size, uint32_t data) "To 0x%" PRIx64 " of size %u: 0x%" PRIx32
 
+# mmsens.c
+mmsens_status_postwrite(uint64_t value) "Wrote 0x%"PRIx64" to STATUS"
+mmsens_initval_postwrite(uint64_t value, uint8_t valid) "Wrote 0x%"PRIx64" to INITVAL, warning=%u"
+mmsens_ctrl_postwrite(uint64_t value) "Wrote 0x%"PRIx64" to CTRL"
+mmsens_unknown_freq(uint8_t freq) "Unknown frequency %u"
+mmsens_irq_update(uint8_t pending) "Interrupt pending %u"

@@ -92,6 +92,7 @@ enum {
     VE_USB,
     VE_DAPROM,
     VE_VIRTIO,
+    VE_MMSENS,
 };
 
 static hwaddr motherboard_legacy_map[] = {
@@ -116,6 +117,7 @@ static hwaddr motherboard_legacy_map[] = {
     [VE_RTC] = 0x10017000,
     [VE_COMPACTFLASH] = 0x1001a000,
     [VE_CLCD] = 0x1001f000,
+    [VE_MMSENS] = 0x10030000,
     /* CS0: 0x40000000 .. 0x44000000 */
     [VE_NORFLASH0] = 0x40000000,
     /* CS1: 0x44000000 .. 0x48000000 */
@@ -662,6 +664,12 @@ static void vexpress_common_init(MachineState *machine)
     sysbus_realize_and_unref(SYS_BUS_DEVICE(dev), &error_fatal);
     sysbus_mmio_map(SYS_BUS_DEVICE(dev), 0, map[VE_CLCD]);
     sysbus_connect_irq(SYS_BUS_DEVICE(dev), 0, pic[14]);
+
+    DeviceState *mmsens_dev;
+    mmsens_dev = qdev_new("mmsens");
+    sysbus_realize_and_unref(SYS_BUS_DEVICE(mmsens_dev), &error_fatal);
+    sysbus_mmio_map(SYS_BUS_DEVICE(mmsens_dev), 0, map[VE_MMSENS]);
+    sysbus_connect_irq(SYS_BUS_DEVICE(mmsens_dev), 0, pic[45]);
 
     dinfo = drive_get(IF_PFLASH, 0, 0);
     pflash0 = ve_pflash_cfi01_register(map[VE_NORFLASH0], "vexpress.flash0",
